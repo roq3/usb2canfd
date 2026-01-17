@@ -5,6 +5,10 @@
 
 set -e  # Zatrzymaj na pierwszym błędzie
 
+# Ustaw Java 17 dla kompatybilności
+export JAVA_HOME=/Users/roque/Library/Java/JavaVirtualMachines/corretto-17.0.13/Contents/Home
+export PATH=$JAVA_HOME/bin:$PATH
+
 echo "🧪 USB2CANFD Library - Test Suite"
 echo "=================================="
 echo ""
