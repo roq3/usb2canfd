@@ -6,8 +6,25 @@
 set -e  # Zatrzymaj na pierwszym błędzie
 
 # Ustaw Java 17 dla kompatybilności
-export JAVA_HOME=/Users/roque/Library/Java/JavaVirtualMachines/corretto-17.0.13/Contents/Home
-export PATH=$JAVA_HOME/bin:$PATH
+# Najpierw spróbuj przeczytać z local.properties (plik lokalny, nie commitowany)
+if [ -f "local.properties" ]; then
+    JAVA_HOME_FROM_FILE=$(grep "^java.home=" local.properties | cut -d'=' -f2-)
+    if [ -n "$JAVA_HOME_FROM_FILE" ]; then
+        export JAVA_HOME="$JAVA_HOME_FROM_FILE"
+        export PATH=$JAVA_HOME/bin:$PATH
+        echo "📋 Używam Java z local.properties: $JAVA_HOME"
+    else
+        # Fallback na domyślną ścieżkę
+        export JAVA_HOME=/Users/roque/Library/Java/JavaVirtualMachines/corretto-17.0.13/Contents/Home
+        export PATH=$JAVA_HOME/bin:$PATH
+        echo "📋 Używam domyślnej Java: $JAVA_HOME"
+    fi
+else
+    # Brak pliku local.properties, użyj domyślnej ścieżki
+    export JAVA_HOME=/Users/roque/Library/Java/JavaVirtualMachines/corretto-17.0.13/Contents/Home
+    export PATH=$JAVA_HOME/bin:$PATH
+    echo "📋 Brak local.properties, używam domyślnej Java: $JAVA_HOME"
+fi
 
 echo "🧪 USB2CANFD Library - Test Suite"
 echo "=================================="
